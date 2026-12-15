@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
 <meta charset="utf-8">
+<meta name="theme-color" content="#F8EFD3">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Minha rotina">
@@ -13,17 +14,12 @@
 <style>
 /* layout: cabeçalho serifado, 4 abas (hoje, semana, mês, hábitos), uma coluna; calendários alargam no desktop */
 :root{
-  --bg:#FBF5DF; --surface:#FFFCF1; --ink:#231815; --muted:#735A50; --line:#E5D8B8;
+  color-scheme:light;
+  --bg:#F8EFD3; --surface:#FDF8E8; --ink:#4D0E12; --muted:#7A4346; --line:#E5D4AC;
   --accent:#4D0E12; --on-accent:#F5EFC6; --blue:#A5BCD6; --butter:#F1E3A8; --soil:#4A2E27;
-  --hero:#4D0E12; --on-hero:#F5EFC6; --some:#A5BCD6;
+  --hero:#4D0E12; --on-hero:#F5EFC6; --some:#F1BAC5; --pink:#FADCE0;
   --display:"Bodoni Moda",Didot,Georgia,serif; --script:"Pinyon Script",cursive; --body:"Jost",Futura,system-ui,sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#231815; --surface:#30211D; --ink:#F5EFC6; --muted:#C3AD9D; --line:#503730;
-  --accent:#A5BCD6; --on-accent:#231815; --butter:#E9DA9E; --soil:#6E483D; --hero:#4D0E12; --some:#5D6F86; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#231815; --surface:#30211D; --ink:#F5EFC6; --muted:#C3AD9D; --line:#503730;
-  --accent:#A5BCD6; --on-accent:#231815; --butter:#E9DA9E; --soil:#6E483D; --hero:#4D0E12; --some:#5D6F86; color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:400 15px/1.4 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 120px}
 .wrap{max-width:640px;margin:0 auto}
@@ -56,6 +52,7 @@ h1 em{font:400 52px/.9 var(--script);display:block;color:var(--accent)}
 .strip .sel small{color:inherit}.strip .sel i.on{background:var(--on-accent)}
 .strip .now:not(.sel){box-shadow:inset 0 0 0 1px var(--accent)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card.pink{background:var(--pink);border-color:var(--some)}
 .card h3{font-size:19px;margin-bottom:4px}
 .item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .item:first-of-type{border-top:0}
@@ -66,9 +63,9 @@ h1 em{font:400 52px/.9 var(--script);display:block;color:var(--accent)}
 .done .t{text-decoration:line-through;color:var(--muted)}
 .tag{width:10px;height:10px;border-radius:50%;flex:none}
 .empty{color:var(--muted);padding:8px 0;font-size:14px}
-.c-estudo{background:var(--blue);color:#231815}
+.c-estudo{background:var(--blue);color:#4D0E12}
 .c-treino{background:#7C1F27;color:#F5EFC6}
-.c-pessoal{background:var(--butter);color:#231815}
+.c-pessoal{background:var(--some);color:#4D0E12}
 .c-compromisso{background:var(--soil);color:#F5EFC6}
 .hero{background:var(--hero);color:var(--on-hero);border-radius:14px;padding:16px 18px;margin-bottom:12px;display:flex;align-items:center;gap:16px;width:100%;text-align:left}
 .hero .n{font:400 58px/1 var(--display);font-variant-numeric:lining-nums}
@@ -117,7 +114,7 @@ h1 em{font:400 52px/.9 var(--script);display:block;color:var(--accent)}
 .o[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .mantra{text-align:center;font:400 18px var(--display);margin:18px 0}
 .fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:30px;font-weight:300;box-shadow:0 6px 18px rgba(35,24,21,.25);z-index:5}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:6}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--pink);border-top:1px solid var(--some);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));z-index:6}
 nav button{flex:1;max-width:140px;padding:9px 0;border-radius:30px;color:var(--muted)}
 nav button[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
 .veil{position:fixed;inset:0;background:rgba(20,12,10,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;touch-action:manipulation}
@@ -249,7 +246,7 @@ function dayLists(k){
   let h='';
   if(late.length)h+=`<section class="card"><h3>Atrasadas</h3>${late.map(t=>row(t,t.date,true)).join('')}</section>`;
   h+=`<section class="card"><h3>${k===today()?'Para hoje':cap(fmt(k,{weekday:'long',day:'numeric',month:'long'}))}</h3>${open.map(t=>row(t,k)).join('')||`<p class="empty">${fin.length?'Tudo feito por aqui.':'Nada marcado. Use o + para criar uma tarefa ou lembrete.'}</p>`}</section>`;
-  if(fin.length)h+=`<section class="card"><h3>Concluídas</h3>${fin.map(t=>row(t,k)).join('')}</section>`;
+  if(fin.length)h+=`<section class="card pink"><h3>Concluídas</h3>${fin.map(t=>row(t,k)).join('')}</section>`;
   return h;
 }
 const views={
@@ -274,7 +271,7 @@ const views={
     const days=Array.from({length:len},(_,i)=>add(f,i));
     const act=days.filter(k=>logOn(k).length).length,perf=days.filter(full).length;
     let out=`<div class="hero"><span class="n">${n}</span><div>${n===1?'dia seguido':'dias seguidos'}<small>${logOn(t).length?'Hoje já conta.':n?'Marque um hábito hoje para manter a sequência.':'Marque um hábito hoje para começar.'}</small></div></div>
-    <section class="card"><div class="stats"><div><b>${best()}</b><small>melhor sequência</small></div><div><b>${act}</b><small>dias ativos no mês</small></div><div><b>${perf}</b><small>dias completos</small></div></div></section>`;
+    <section class="card pink"><div class="stats"><div><b>${best()}</b><small>melhor sequência</small></div><div><b>${act}</b><small>dias ativos no mês</small></div><div><b>${perf}</b><small>dias completos</small></div></div></section>`;
     out+=nav('Semana de '+fmt(s,{day:'numeric',month:'short'}),7)+`<section class="card"><div class="grid"><span class="corner"></span>${wk.map((k,i)=>`<span class="h ${k===t?'now':''}">${DOW[i]}<br>${date(k).getDate()}</span>`).join('')}`;
     GROUPS.forEach((g,gi)=>{const list=h.filter(x=>x.g===gi);if(!list.length)return;out+=`<div class="g">${g}</div>`;
       list.forEach(x=>{const st=streakOf(k=>logOn(k).includes(x.id));out+=`<div class="name">${esc(x.name)}${st>1?`<small>${st} dias seguidos</small>`:''}</div>`+wk.map(k=>{const d=logOn(k).includes(x.id);return `<button class="o" data-a="habit" data-id="${esc(x.id)}" data-k="${k}" aria-pressed="${d}" aria-label="${esc(x.name)}, ${fmt(k,{day:'numeric',month:'long'})}" ${k>t||!ready?'disabled':''}>${d?'✓':''}</button>`}).join('')})});
